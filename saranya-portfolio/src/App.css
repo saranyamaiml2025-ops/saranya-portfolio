@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  background: #111827;
+}
+
+nav h2 {
+  color: #38bdf8;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+}
+
+nav a:hover {
+  color: #38bdf8;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  font-size: 55px;
+  color: #38bdf8;
+  margin: 15px;
+}
+
+.hero h2 {
+  margin-bottom: 20px;
+}
+
+.hero p {
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.btn {
+  background: #38bdf8;
+  color: #0f172a;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section:not(.hero) {
+  padding: 65px 10%;
+  text-align: center;
+}
+
+section h2 {
+  color: #38bdf8;
+  margin-bottom: 25px;
+}
+
+.skills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.skills span {
+  background: #1e293b;
+  padding: 15px 25px;
+  border-radius: 10px;
+  border: 1px solid #38bdf8;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #111827;
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav a {
+    margin: 8px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+}
+.profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #38bdf8;
+  margin-bottom: 25px;
+}
+.project-card {
+  background: #1e293b;
+  padding: 30px;
+  max-width: 500px;
+  margin: auto;
+  border-radius: 15px;
+  border: 1px solid #38bdf8;
+  transition: 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+}
+
+.project-card h3 {
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+.project-card p {
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.project-card span {
+  color: #38bdf8;
+  font-size: 14px;
+}
+/* Smooth section animation */
+section {
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button hover effect */
+.btn {
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  background: white;
+  transform: scale(1.05);
+}
+
+/* Skills hover effect */
+.skills span {
+  transition: 0.3s ease;
+}
+
+.skills span:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  transform: translateY(-5px);
+}
