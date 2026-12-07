@@ -28,7 +28,19 @@ if (count === 0) {
   add.run("AI Student Study Assistant", "A student-focused web assistant concept for learning support, study planning, quizzes and note summaries.", "HTML, CSS, JavaScript, AI");
   add.run("AI Insurance Claim Prediction", "A machine-learning project that analyzes insurance claim information and predicts claim review status.", "Python, Machine Learning, Random Forest, Streamlit");
 }
+const capstoneExists = db.prepare(
+  "SELECT id FROM projects WHERE title = ?"
+).get("Image Similarity Search Capstone");
 
+if (!capstoneExists) {
+  db.prepare(
+    "INSERT INTO projects (title, description, tech) VALUES (?, ?, ?)"
+  ).run(
+    "Image Similarity Search Capstone",
+    "A machine learning project that finds similar images by comparing their visual features.",
+    "Python, Machine Learning, Streamlit"
+  );
+}
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -52,7 +64,7 @@ app.post("/api/contact", (req, res) => {
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
-app.get("*", (req, res) => {
+app.get("/{*splat}", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
